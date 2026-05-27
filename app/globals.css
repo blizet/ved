@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f4f6;
+  --foreground: #1a1a1a;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2d2d2d;
+  --accent: #f97316;
+  --accent-glow: rgba(249, 115, 22, 0.35);
+  --highlight: #f3f4f6;
+  --danger: #ef4444;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1f1f1f];
+  box-shadow: 0 0 0 1px var(--accent-glow);
+}
+
+.btn-primary-lg {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition hover:bg-[#1f1f1f];
+  box-shadow: 0 0 0 1px var(--accent-glow);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-gray-50;
+}
+
+.card {
+  @apply rounded-2xl bg-card shadow-sm border border-border/60;
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-border bg-[#f9fafb] px-4 py-3 text-sm outline-none focus:border-gray-400 focus:ring-1 focus:ring-gray-300;
+}
+
+.badge-easy {
+  @apply inline-flex rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700;
+}
+
+.badge-medium {
+  @apply inline-flex rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700;
+}
+
+.badge-hard {
+  @apply inline-flex rounded-md bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700;
 }
